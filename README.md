@@ -127,9 +127,13 @@ One-time manual steps:
 2. Once SSH over the VPN works, delete the router's SSH port forward.
 
 Each device in `wireguard_peers` (`group_vars/home/vars.yml`) needs a private
-key under `wireguard_peer_private_keys` in the vault, plus
-`wireguard_server_private_key` for the server. Generate keys with `wg genkey`
-(`brew install wireguard-tools qrencode`).
+key under `wireguard_peer_private_keys` and a preshared key under
+`wireguard_peer_preshared_keys` in the vault, plus
+`wireguard_server_private_key` for the server. Generate private keys with
+`wg genkey` and preshared keys with `wg genpsk`
+(`brew install wireguard-tools qrencode`). The preshared key is a symmetric
+secret mixed into each session's keys, so the tunnel stays confidential even if
+Curve25519 is broken.
 
 The playbook writes each device's config, private key included, to the
 gitignored `wireguard_clients/` directory. To import one:
@@ -138,7 +142,7 @@ gitignored `wireguard_clients/` directory. To import one:
   the output of `qrencode -t ansiutf8 < wireguard_clients/phone.conf`
 * Laptop: in the WireGuard app, import `wireguard_clients/laptop.conf`
 
-To revoke a device, remove it from `wireguard_peers` and its key from the
+To revoke a device, remove it from `wireguard_peers` and its keys from the
 vault, then rerun with `--tags wireguard`.
 
 To use T3 Code remotely, connect the VPN, run `npx t3 pair` on studio, and pair

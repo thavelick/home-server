@@ -6,6 +6,8 @@ DNS = {{web_server_ip}}
 
 [Peer]
 PublicKey = {{wireguard_server_pubkey_result.stdout}}
+# Mixed into the session keys, so traffic stays secret even if Curve25519 falls.
+PresharedKey = {{wireguard_peer_preshared_keys[item.name]}}
 Endpoint = home.{{parent_domain}}:{{wireguard_port}}
 # Split tunnel: only this server and studio go through home.
 AllowedIPs = {{wireguard_server_address}}/32, {{web_server_ip}}/32, {{studio_ip}}/32
