@@ -29,5 +29,6 @@ PreDown = iptables -t nat -D POSTROUTING -j WIREGUARD || true; iptables -t nat -
 # {{peer.item.name}}
 [Peer]
 PublicKey = {{peer.stdout}}
+PresharedKey = {{wireguard_peer_preshared_keys[peer.item.name]}}
 AllowedIPs = {{peer.item.address}}/32
 {% endfor %}
