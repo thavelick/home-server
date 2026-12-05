@@ -114,8 +114,8 @@ besides the challenge, get a dropped connection.
 
 ## Backup DNS on hoagie
 
-hoagie, a Raspberry Pi, runs the same dnsmasq config as the server
-(`dns_backup` in `hosts`), so the network keeps resolving names while the
+hoagie runs the same dnsmasq config as the server (`dns_backup` in
+`hosts`), so the network keeps resolving names while the
 server is down. Its records still point at the server and studio. The one manual
 step: in the router's DNS settings, list the server and hoagie as the upstream
 DNS servers.
