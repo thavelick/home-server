@@ -112,6 +112,14 @@ Every other site includes `snippets/lan_only.conf`, so from anywhere else you
 need the VPN below. Outside requests to unknown hostnames, and to anything on port 80
 besides the challenge, get a dropped connection.
 
+## Backup DNS on hoagie
+
+hoagie runs the same dnsmasq config as the server (`dns_backup` in
+`hosts`), so the network keeps resolving names while the
+server is down. Its records still point at the server and studio. The one manual
+step: in the router's DNS settings, list the server and hoagie as the upstream
+DNS servers.
+
 ## Remote access with WireGuard
 
 The `wireguard` role runs a VPN on UDP 443. A connected device can reach every

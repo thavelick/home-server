@@ -1,0 +1,5 @@
+---
+# The router pins bernard's address and forwards DNS to it.
+web_server_ip: 192.168.1.192
+# studio is the Mac on the LAN running T3 Code; the router pins this address.
+studio_ip: 192.168.1.209

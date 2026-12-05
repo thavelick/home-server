@@ -4,7 +4,7 @@
 # e.g. DNS resolvers, kernel-adjacent tools, or anything that needs to run
 # before Docker is up.
 - name: Setup Home Server
-  hosts: all
+  hosts: home
   become: true
   vars:
     backup_staging_directory: /var/www/backup-staging
@@ -46,9 +46,6 @@
     wallabag_domain: articles.{{parent_domain}}
     wallabag_site_root: /var/www/articles.{{parent_domain}}
     wallabag_server_name: "Tristan's Wallabag"
-    web_server_ip: "{{ansible_facts.default_ipv4.address}}"
-    # studio is the Mac on the LAN running T3 Code; the router pins this address.
-    studio_ip: 192.168.1.209
     wireguard_subnet: 10.8.0.0/24
     # Source addresses every LAN-only site trusts; everything else only reaches
     # the books WebDAV site, Home Assistant's public_paths and Let's Encrypt's
@@ -121,3 +118,9 @@
       changed_when: false
       tags: always
       when: not ansible_check_mode
+
+- name: Setup backup DNS server
+  hosts: dns_backup
+  become: true
+  roles:
+    - {role: dnsmasq, tags: dnsmasq}
