@@ -112,6 +112,14 @@ Every other site includes `snippets/lan_only.conf`, so from anywhere else you
 need the VPN below. Outside requests to unknown hostnames, and to anything on port 80
 besides the challenge, get a dropped connection.
 
+## Backup DNS on hoagie
+
+hoagie, a Raspberry Pi at 192.168.1.211, runs the same dnsmasq config as the
+server (`dns_backup` in `hosts`), so the network keeps resolving names while the
+server is down. Its records still point at the server and studio. The one manual
+step: on the GL.iNet router's Network → DNS page, list the server
+(192.168.1.192) and hoagie (192.168.1.211) as the upstream DNS servers.
+
 ## Remote access with WireGuard
 
 The `wireguard` role runs a VPN on UDP 443. A connected device can reach every

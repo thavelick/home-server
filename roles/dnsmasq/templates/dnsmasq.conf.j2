@@ -2,7 +2,7 @@
 
 # dnsmasq.conf for local DNS resolution
 interface=eth0
-listen-address=127.0.0.1,{{ web_server_ip }}
+listen-address=127.0.0.1,{{ ansible_facts.default_ipv4.address }}
 
 # DNS settings for hosting domain
 address=/ampcast.tristanhavelick.com/{{ web_server_ip }}
